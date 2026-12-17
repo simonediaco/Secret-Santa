@@ -11,7 +11,7 @@ const form = (c, action, inner, cls = '') => `<form method="post" action="${acti
 
 function globe(cfg, cls = '') {
   return `<div class="globe ${cls}" data-globe="${esc(JSON.stringify(cfg))}">
-    <canvas class="globe__canvas" aria-label="Il globo di neve con ${cfg.names.length} nomi"></canvas>
+    <canvas class="globe__canvas" aria-label="Palla di neve con ${cfg.names.length} nomi"></canvas>
     <div class="globe__fallback">${cfg.names.map((n) => `<span>${esc(n)}</span>`).join('')}</div>
   </div>`;
 }
@@ -106,7 +106,7 @@ function passwordPage(c, { error = '' } = {}) {
     ${form(c, '/password', `<input type="hidden" name="nome" autocomplete="username" value="${esc(c.m.name)}">
       <div class="card">${pwField(t('password.label'), 'new-password', error)}</div>
       <div class="actions"><button class="btn btn--primary btn--xl" type="submit">${esc(t('password.cta'))}</button>
-        <a class="btn btn--link" href="/">Torna al globo</a></div>`, 'auth')}`,
+        <a class="btn btn--link" href="/">Torna indietro</a></div>`, 'auth')}`,
   });
 }
 
@@ -217,7 +217,7 @@ function overPage(c) {
 function messagePage(c, title, text) {
   return page({
     importmap: c.importmap,
-    body: `${hero(rich(title), rich(text))}<div class="actions"><a class="btn btn--ghost" href="/">Torna al globo</a></div>`,
+    body: `${hero(rich(title), rich(text))}<div class="actions"><a class="btn btn--ghost" href="/">Torna indietro</a></div>`,
   });
 }
 

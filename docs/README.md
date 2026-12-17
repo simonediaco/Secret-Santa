@@ -1,6 +1,6 @@
 # Secret Santa di famiglia · Documentazione
 
-Sito mobile-first per il Secret Santa tra noi sei: **Simo, Fabi, Vale, Checco, Robi, Mike**. Il concept è la palla di neve di famiglia, trash ma moderna: ogni persona è una pallina col proprio nome. All'estrazione si scuote il globo e una pallina sale al centro: è la persona a cui fai il regalo.
+Sito mobile-first per il Secret Santa tra noi sei: **Simo, Fabi, Vale, Checco, Robi, Mike**. Il concept è la palla di neve di famiglia, trash ma moderna: ogni persona è una pallina col proprio nome. Alla rivelazione una pallina sale al centro: è la persona a cui fai il regalo.
 
 > Questo file descrive il sito com'è ora (dal 17 dicembre 2026). Gli altri documenti in `docs/` raccontano la versione precedente (iscrizioni aperte, cellulare, voto della quota) e restano solo come storico.
 
@@ -9,8 +9,8 @@ Sito mobile-first per il Secret Santa tra noi sei: **Simo, Fabi, Vale, Checco, R
 1. Simo manda a ciascuno nome e password da `/admin` (messaggio WhatsApp già pronto).
 2. Si entra con **nome e password**. Maiuscole nel nome e spazi attorno non contano.
 3. Le **preferenze sono obbligatorie**: almeno due interessi oppure un'idea scritta.
-4. Si aspetta davanti al globo sigillato. Quando Simo preme **«Fai il Secret Santa»**, le pagine aperte passano da sole alla rivelazione.
-5. Si scuote il globo, si scopre il nome e si vedono le sue preferenze.
+4. Si aspetta. Quando Simo preme **«Fai il Secret Santa»**, le pagine aperte passano da sole alla rivelazione.
+5. Si preme «Scopri chi è», si scopre il nome e si vedono le sue preferenze.
 
 Regole ripetute nel sito: massimo 20 €, non dire a nessuno chi ti è capitato, si apre il 25 mattina, solo in pigiama o con un maglione di Natale brutto.
 

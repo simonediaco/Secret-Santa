@@ -187,7 +187,7 @@ app.post('/regalo', needMember, async (req, res) => {
 
 /* ---------- admin ---------- */
 const MESSAGES = {
-  estratto: 'Fatto! Il globo ha deciso per tutti. Ora vai a scoprire il tuo.',
+  estratto: 'Fatto! Ora ognuno può scoprire a chi fa il regalo. Anche tu.',
   annullato: 'Estrazione annullata. Password e preferenze sono rimaste.',
   coppia: 'Coppie aggiornate.',
   password: 'Password nuova creata: è qui sotto, pronta da mandare.',

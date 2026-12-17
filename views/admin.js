@@ -33,7 +33,7 @@ function drawCard(c) {
     ${c.feasible
     ? form(c, '/admin/estrai', `<button class="btn btn--primary btn--xl" type="submit" data-confirm="${esc(confirmText)}">Fai il Secret Santa</button>`)
     : '<p class="warn">Con queste coppie l’estrazione è impossibile: togline una.</p>'}
-    <p class="muted">Quando lo premi, il globo si apre da solo a chi ha la pagina aperta.</p>
+    <p class="muted">Quando lo premi, chi ha la pagina aperta può scoprire subito il suo nome.</p>
   </section>`;
 }
 
@@ -141,7 +141,7 @@ function adminPage(c) {
     ${messagesCard(c)}
     ${assignmentsCard(c)}
     ${activityCard(c)}
-    <div class="actions"><a class="btn btn--ghost" href="/">Torna al globo</a></div>`,
+    <div class="actions"><a class="btn btn--ghost" href="/">Torna al sito</a></div>`,
   });
 }
 

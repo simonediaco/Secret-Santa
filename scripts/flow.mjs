@@ -77,7 +77,7 @@ assert.equal(await (await pwOf('Fabi')).count(), 0, 'a personal password is not 
 await simo.click('Fai il Secret Santa'); await simo.shot('07-admin-dopo');
 await fabi.page.waitForURL('**/scopri', { timeout: 12000 });
 await fabi.shot('08-scopri', false);
-await fabi.page.getByRole('button', { name: 'Scuoti il globo' }).click();
+await fabi.page.getByRole('button', { name: 'Scopri chi è' }).click();
 await fabi.page.locator('[data-reveal-next]').waitFor({ state: 'visible', timeout: 15000 });
 await fabi.shot('09-rivelato', false);
 const name = (await fabi.page.locator('.reveal__name').getAttribute('aria-label')) || (await fabi.page.locator('.reveal__name').textContent());
@@ -95,11 +95,11 @@ await fabi.go('/'); assert.ok(await fabi.page.getByLabel('Regalo comprato').isCh
 await simo.go('/admin');
 await simo.submit(simo.page.locator('.fam', { hasText: 'Fabi' }).first().getByRole('button', { name: 'Nuova password' }));
 const newPw = await (await pwOf('Fabi')).textContent();
-await fabi.go('/'); assert.equal(await fabi.page.getByText('Entra nel globo').count(), 1, 'the old session is closed');
+await fabi.go('/'); assert.equal(await fabi.page.locator('a[href="/accedi"]').count(), 1, 'the old session is closed');
 await fabi.login('fabi', newPw); assert.equal(fabi.path(), '/');
 await simo.click('Annulla e rifai');
 await fabi.go('/'); assert.ok(await fabi.page.locator('body.is-waiting').count(), 'back to waiting');
-await fabi.click('Esci'); assert.equal(await fabi.page.getByText('Entra nel globo').count(), 1);
+await fabi.click('Esci'); assert.equal(await fabi.page.locator('a[href="/accedi"]').count(), 1);
 
 console.log(logs.join('\n'));
 console.log('percorso completo ok');

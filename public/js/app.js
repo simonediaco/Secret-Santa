@@ -138,7 +138,7 @@ function revealFlow(globe) {
     if (started) return;
     started = true;
     shakeBtn.disabled = true;
-    shakeBtn.textContent = 'Il globo decide…';
+    shakeBtn.textContent = 'Un attimo…';
     if (globe) await globe.reveal(target);
     // record that the person has seen it (works with or without JS)
     fetch('/scopri', { method: 'POST', body: new URLSearchParams(new FormData(form)), headers: { Accept: 'application/json' } }).catch(() => {});
