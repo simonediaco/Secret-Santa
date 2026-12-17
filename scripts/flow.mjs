@@ -23,7 +23,7 @@ async function phone(who) {
     path,
     submit,
     go: (p) => page.goto(origin + p, { waitUntil: 'networkidle' }),
-    click: (name) => submit(page.getByRole('button', { name }).first()),
+    click: (name) => submit(page.getByRole('button', { name, exact: name === 'Aggiungi' }).first()),
     shot: async (file, full = true) => { await page.waitForTimeout(2200); await page.screenshot({ path: `${out}/${file}.png`, fullPage: full }); console.log('shot', file, path()); },
     login: async (name, pw) => {
       await page.goto(`${origin}/accedi`, { waitUntil: 'networkidle' });
@@ -53,12 +53,23 @@ await simo.shot('03-preferenze');
 await simo.click('Salva');
 assert.equal(simo.path(), '/'); await simo.shot('04-attesa');
 
+// ---------- people: added and removed by the admin ----------
+await simo.go('/admin');
+await simo.page.fill('input[name=nome]', 'Ospite');
+await simo.click('Aggiungi');
+assert.equal(await simo.page.locator('.fam', { hasText: 'Ospite' }).locator('code').count(), 1, 'the new person has a password to send');
+await simo.shot('05a-persona-aggiunta');
+await simo.submit(simo.page.locator('.fam', { hasText: 'Ospite' }).getByRole('button', { name: 'Togli' }));
+assert.equal(await simo.page.locator('.fam', { hasText: 'Ospite' }).count(), 0);
+
 // ---------- someone else, with the password read from the admin panel ----------
 await simo.go('/admin'); await simo.shot('05-admin-prima');
 const pwOf = async (name) => simo.page.locator('.fam', { has: simo.page.locator('.fam__name', { hasText: name }) }).locator('code').first();
-const fabiPw = await (await pwOf('Fabi')).textContent();
-const fabi = await phone('Fabi');
-await fabi.login('Fabi', fabiPw);
+const everyone = await simo.page.locator('.fam__name').allTextContents();
+const other = everyone.find((n) => !n.includes('(tu)'));
+const fabiPw = await (await pwOf(other)).textContent();
+const fabi = await phone(other);
+await fabi.login(other, fabiPw);
 await fabi.page.fill('textarea[name=mi_piace]', 'Calzini caldi e una tisana');
 await fabi.click('Salva');
 assert.equal((await fabi.page.goto(`${origin}/admin`)).status(), 404, 'the panel exists only for the admin');
@@ -71,10 +82,11 @@ await fabi.click('Salva');
 assert.equal(fabi.path(), '/', 'changing the password keeps this phone logged in');
 assert.equal(await fabi.page.getByText('Per ora la tua password').count(), 0);
 
-// ---------- the button: Fabi's waiting page opens by itself ----------
+// ---------- the button: the other person's waiting page opens by itself ----------
 await simo.go('/admin');
-assert.equal(await (await pwOf('Fabi')).count(), 0, 'a personal password is not readable');
-await simo.click('Fai il Secret Santa'); await simo.shot('07-admin-dopo');
+assert.equal(await (await pwOf(other)).count(), 0, 'a personal password is not readable');
+await simo.click('Fai il Secret Santa');
+assert.equal(await simo.page.locator('input[name=nome]').count(), 0, 'no new people after the draw'); await simo.shot('07-admin-dopo');
 await fabi.page.waitForURL('**/scopri', { timeout: 12000 });
 await fabi.shot('08-scopri', false);
 await fabi.page.getByRole('button', { name: 'Scopri chi è' }).click();
@@ -93,10 +105,10 @@ await fabi.go('/'); assert.ok(await fabi.page.getByLabel('Regalo comprato').isCh
 
 // ---------- new password from the admin, then everything cancelled ----------
 await simo.go('/admin');
-await simo.submit(simo.page.locator('.fam', { hasText: 'Fabi' }).first().getByRole('button', { name: 'Nuova password' }));
-const newPw = await (await pwOf('Fabi')).textContent();
+await simo.submit(simo.page.locator('.fam', { hasText: other }).first().getByRole('button', { name: 'Nuova password' }));
+const newPw = await (await pwOf(other)).textContent();
 await fabi.go('/'); assert.equal(await fabi.page.locator('a[href="/accedi"]').count(), 1, 'the old session is closed');
-await fabi.login('fabi', newPw); assert.equal(fabi.path(), '/');
+await fabi.login(other.toLowerCase(), newPw); assert.equal(fabi.path(), '/');
 await simo.click('Annulla e rifai');
 await fabi.go('/'); assert.ok(await fabi.page.locator('body.is-waiting').count(), 'back to waiting');
 await fabi.click('Esci'); assert.equal(await fabi.page.locator('a[href="/accedi"]').count(), 1);

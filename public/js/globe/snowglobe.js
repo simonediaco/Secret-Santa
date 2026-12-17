@@ -132,8 +132,11 @@ export async function mountGlobe(el, cfg = JSON.parse(el.dataset.globe || '{}'))
   const plaqueTex = canvasTex(1024, 160, (ctx, w, h) => {
     ctx.fillStyle = '#1a0a0c'; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = '#f2c14e'; ctx.lineWidth = 8; ctx.strokeRect(10, 10, w - 20, h - 20);
-    ctx.fillStyle = '#f2c14e'; ctx.font = '800 84px Bricolage, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(cfg.plaque || 'FAMIGLIA ✦ 2026', w / 2, h / 2 + 4);
+    const text = cfg.plaque || 'SECRET SANTA';
+    ctx.fillStyle = '#f2c14e'; ctx.font = '800 84px Bricolage, sans-serif';
+    const fit = Math.min(1, (w - 80) / ctx.measureText(text).width);      // long group names get smaller
+    ctx.font = `800 ${Math.floor(84 * fit)}px Bricolage, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, w / 2, h / 2 + 4);
   });
   const plaque = new THREE.Mesh(new THREE.CylinderGeometry(rimR * 1.152, rimR * 1.197, 0.26, 48, 1, true, -0.62, 1.24),
     new THREE.MeshStandardMaterial({ map: plaqueTex, metalness: 0.4, roughness: 0.3 }));

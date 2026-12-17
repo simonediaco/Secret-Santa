@@ -1,3 +1,4 @@
+# Un gruppo = un file .env + un file gruppi/<GRUPPO>.json. Il file del gruppo si legge solo al primo avvio.
 services:
   db:
     image: postgres:16-alpine
@@ -27,11 +28,20 @@ services:
     ports:
       # dietro un reverse proxy sullo stesso host: PORT=127.0.0.1:3010 e TRUST_PROXY=1 nel file .env
       - "${PORT:-3000}:3000"
-    env_file:
-      - .env
     environment:
       NODE_ENV: production
+      SECRET: ${SECRET:?metti SECRET nel file .env}
+      BASE_URL: ${BASE_URL:?metti BASE_URL nel file .env}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
       DATABASE_URL: postgres://santa:${DB_PASSWORD}@db:5432/santa
+      GROUP_FILE: /app/gruppo.json
+    volumes:
+      - type: bind
+        source: ./gruppi/${GRUPPO:?metti GRUPPO nel file .env, es. GRUPPO=famiglia}.json
+        target: /app/gruppo.json
+        read_only: true
+        bind:
+          create_host_path: false
 
 volumes:
   gruppo-pg:

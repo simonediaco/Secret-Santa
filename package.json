@@ -1,8 +1,8 @@
 {
-  "name": "secret-santa-famiglia",
+  "name": "secret-santa",
   "version": "0.1.0",
   "private": true,
-  "description": "Secret Santa di famiglia: la palla di neve",
+  "description": "Secret Santa per famiglia e amici: un file per gruppo, estrazione dal pannello",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

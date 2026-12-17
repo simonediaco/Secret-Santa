@@ -1,6 +1,6 @@
 'use strict';
 
-const { esc, t } = require('../lib/content');
+const { esc, t, plain, applies } = require('../lib/content');
 
 function head({ title, description = '', importmap = '', css = ['/css/app.css'] }) {
   return `<head>
@@ -21,30 +21,30 @@ function head({ title, description = '', importmap = '', css = ['/css/app.css'] 
 </head>`;
 }
 
-const marquee = () => {
-  const items = (t('marquee') || []).map((s) => `<span>${esc(s)}</span><i aria-hidden="true">✦</i>`).join('');
+const marquee = (vars) => {
+  const items = t('marquee').filter((s) => applies(s, vars)).map((s) => `<span>${esc(plain(s, vars))}</span><i aria-hidden="true">✦</i>`).join('');
   return `<div class="marquee" aria-hidden="true"><div class="marquee__track">${items}${items}${items}</div></div>`;
 };
 
 // circular rotating sticker (SVG textPath)
-const badge = (cls = '') => `<svg class="badge ${cls}" viewBox="0 0 200 200" aria-hidden="true">
+const badge = (vars, cls = '') => `<svg class="badge ${cls}" viewBox="0 0 200 200" aria-hidden="true">
   <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
   <circle cx="100" cy="100" r="98" class="badge__bg"/>
-  <text class="badge__text"><textPath href="#badge-circle" textLength="486" lengthAdjust="spacing">${esc(t('badge'))}</textPath></text>
+  <text class="badge__text"><textPath href="#badge-circle" textLength="486" lengthAdjust="spacing">${esc(plain(t('badge'), vars))}</textPath></text>
   <text x="100" y="118" text-anchor="middle" class="badge__star">✦</text>
 </svg>`;
 
-function page({ title, description, body, bodyClass = '', importmap, scripts = ['/js/app.js'] }) {
+function page({ title, body, bodyClass = '', importmap, vars, scripts = ['/js/app.js'] }) {
   return `<!DOCTYPE html>
 <html lang="it">
-${head({ title: title || t('meta.title'), description: description ?? t('meta.description'), importmap })}
+${head({ title: title || plain(t('meta.title'), vars), description: plain(t('meta.description'), vars), importmap })}
 <body class="${bodyClass}">
   <div class="grain" aria-hidden="true"></div>
-  ${marquee()}
+  ${marquee(vars)}
   <main class="wrap">
 ${body}
   </main>
-  <footer class="foot"><p>Fatto in casa per la famiglia · ${new Date().getFullYear()}</p></footer>
+  <footer class="foot"><p>${esc(plain(t('foot'), vars))}</p></footer>
   ${scripts.map((s) => `<script type="module" src="${s}"></script>`).join('\n  ')}
 </body>
 </html>`;

@@ -1,0 +1,10 @@
+{
+  "nome": "Amici",
+  "scambio": "2026-12-25 10:00",
+  "budget_massimo": 20,
+  "abbigliamento": "in pigiama o con un maglione di Natale *brutto*",
+  "interessi": ["Libri", "Cucina", "Casa", "Sport", "Tecnologia", "Viaggi", "Musica", "Giardino", "Benessere", "Vino & co.", "Dolci", "Giochi"],
+  "admin": "Anna",
+  "persone": ["Anna", "Bruno", "Carla", "Dario", "Elena"],
+  "coppie": [["Anna", "Bruno"]]
+}

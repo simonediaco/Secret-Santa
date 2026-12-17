@@ -1,9 +1,0 @@
-{
-  "_nota": "Letto solo al primo avvio (database vuoto). Dopo, le coppie si cambiano da /admin.",
-  "anno": 2026,
-  "scambio": "2026-12-25T10:00:00+01:00",
-  "budget_massimo": 20,
-  "admin": "Simo",
-  "persone": ["Simo", "Fabi", "Vale", "Checco", "Robi", "Mike"],
-  "coppie": [["Mike", "Vale"], ["Checco", "Robi"]]
-}

@@ -6,3 +6,6 @@ node_modules/
 *.db-*
 .DS_Store
 .claude/
+# i gruppi veri hanno nomi di persone: restano fuori da git
+gruppi/*
+!gruppi/esempio.json

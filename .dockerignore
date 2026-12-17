@@ -9,3 +9,5 @@ test
 scripts/shot.mjs
 extra
 .DS_Store
+.env.*
+gruppi

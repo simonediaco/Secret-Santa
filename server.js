@@ -10,7 +10,7 @@ const { rateLimit } = require('express-rate-limit');
 const config = require('./lib/config');
 const dbm = require('./lib/db');
 const auth = require('./lib/auth');
-const { service, phase, HINT_CATEGORIES, hintsOk, when } = require('./lib/santa');
+const { service, phase, settingsOf, hintsOk, when, day } = require('./lib/santa');
 const { t } = require('./lib/content');
 const pages = require('./views/pages');
 const { adminPage } = require('./views/admin');
@@ -79,13 +79,15 @@ app.use(async (req, res, next) => { req.ed = await santa.edition(); next(); });
 async function ctx(req) {
   const { ed, member: m } = req;
   const [members, part] = await Promise.all([santa.members(), m && santa.participation(ed, m.id)]);
+  const { nome, abbigliamento, interessi } = settingsOf(ed);
   return {
     m,
     ed,
     part,
     phase: phase(ed),
     names: members.map((x) => x.name),
-    categories: HINT_CATEGORIES,
+    plaque: `${nome || 'Secret Santa'} ✦ ${ed.year}`.toUpperCase(),
+    categories: interessi,
     csrf: req.res.locals.csrf,
     importmap: IMPORTMAP,
     vars: {
@@ -93,6 +95,10 @@ async function ctx(req) {
       admin: members.find((x) => x.is_admin).name,
       budget: ed.budget_max,
       scambio: when(ed.exchange_at),
+      giorno: day(ed.exchange_at),
+      anno: ed.year,
+      gruppo: nome,
+      abbigliamento,
       link: config.BASE_URL,
     },
   };
@@ -157,7 +163,7 @@ app.get('/preferenze', needMember, async (req, res) => {
 app.post('/preferenze', needMember, async (req, res) => {
   const picked = [].concat(req.body.interessi || []);
   const hints = {
-    interessi: HINT_CATEGORIES.filter((x) => picked.includes(x)),
+    interessi: settingsOf(req.ed).interessi.filter((x) => picked.includes(x)),
     mi_piace: str(req.body.mi_piace, 200),
     per_favore_no: str(req.body.per_favore_no, 100),
   };
@@ -190,6 +196,8 @@ const MESSAGES = {
   estratto: 'Fatto! Ora ognuno può scoprire a chi fa il regalo. Anche tu.',
   annullato: 'Estrazione annullata. Password e preferenze sono rimaste.',
   coppia: 'Coppie aggiornate.',
+  aggiunta: 'Persona aggiunta: in fondo all’elenco trovi la sua password, pronta da mandare.',
+  tolta: 'Persona tolta.',
   password: 'Password nuova creata: è qui sotto, pronta da mandare.',
 };
 async function adminView(req, res, { error = '', status = 200 } = {}) {
@@ -212,6 +220,11 @@ app.post('/admin/annulla', needAdmin, async (req, res) => {
 });
 app.post('/admin/coppie', needAdmin, async (req, res) => done(req, res, await santa.setExclusion(memberId(req.body.a), memberId(req.body.b), true, req.member.id), 'coppia'));
 app.post('/admin/coppie/togli', needAdmin, async (req, res) => done(req, res, await santa.setExclusion(memberId(req.body.a), memberId(req.body.b), false, req.member.id), 'coppia'));
+app.post('/admin/persone', needAdmin, async (req, res) => {
+  const password = auth.easyPassword();
+  done(req, res, await santa.addMember(req.body.nome, password, await auth.hashPassword(password), req.member.id), 'aggiunta');
+});
+app.post('/admin/persone/togli/:id', needAdmin, async (req, res) => done(req, res, await santa.removeMember(memberId(req.params.id), req.member.id), 'tolta'));
 app.post('/admin/password/:id', needAdmin, async (req, res) => {
   const m = await santa.member(memberId(req.params.id));
   if (!m) return done(req, res, { ok: false, reason: 'Persona non trovata.' });

@@ -13,7 +13,6 @@ COPY content ./content
 COPY public ./public
 
 COPY migrations ./migrations
-COPY data/gruppo.json ./data/
 
 USER node
 EXPOSE 3000

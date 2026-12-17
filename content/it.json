@@ -1,26 +1,27 @@
 {
-  "_nota": "Tutti i testi visibili ai partecipanti. *asterischi* = corsivo d’accento. Segnaposto: {nome} {admin} {budget} {scambio} {link} {password}",
+  "_nota": "Tutti i testi visibili ai partecipanti. *asterischi* = corsivo d’accento. Segnaposto: {nome} {admin} {budget} {giorno} {scambio} {anno} {gruppo} {abbigliamento} {link} {password}. Le frasi con {abbigliamento} spariscono se il gruppo non lo indica.",
   "meta": {
-    "title": "Secret Santa di famiglia · Natale 2026",
-    "description": "Un regalo, una persona, massimo 20 €. Il 25 mattina in pigiama o maglione brutto. Quest’anno si fa davvero."
+    "title": "Secret Santa · {gruppo} {anno}",
+    "description": "Un regalo, una persona, massimo {budget} €. Si apre {giorno}. Quest’anno si fa davvero."
   },
   "marquee": [
     "Un regalo. Una persona.",
-    "Massimo 20 euro",
+    "Massimo {budget} euro",
     "Acqua in bocca",
-    "25 dicembre · Di mattina",
-    "Vietato vestirsi bene",
+    "Si apre {giorno}",
+    "Solo {abbigliamento}",
     "Non si accettano ricorsi"
   ],
-  "badge": "Natale 2026 · Finalmente si fa ·",
+  "foot": "Secret Santa · {gruppo} {anno}",
+  "badge": "Natale {anno} · Finalmente si fa ·",
   "rules": {
     "title": "Le regole. Poche, ma serie",
     "items": [
       ["Un regalo, una persona", "La sceglie il caso. Non si scambia e non si accettano ricorsi."],
       ["Massimo {budget} €", "È un tetto, non un suggerimento. Vince l’idea, non lo scontrino."],
       ["Acqua in bocca!", "Non dire a nessuno chi ti è capitato. *Il bello è scoprire chi ti ha fatto il regalo.*"],
-      ["Si apre il 25 mattina", "Tutti insieme, {scambio}. Non prima."],
-      ["Vietato vestirsi bene", "Si entra esclusivamente in pigiama o con un maglione di Natale. *Brutto.*"]
+      ["Si apre tutti insieme", "Appuntamento {scambio}. Non prima."],
+      ["Abbigliamento obbligatorio", "Si entra esclusivamente {abbigliamento}."]
     ]
   },
   "landing": {
@@ -61,12 +62,12 @@
     "text": "Controlla che nessuno sbirci, poi premi il pulsante.",
     "cta": "Scopri chi è",
     "result": "Il tuo regalo è per…",
-    "after": "Acqua in bocca! Non dirlo a nessuno, neanche sotto tortura. Si scopre tutto il 25 mattina.",
+    "after": "Acqua in bocca! Non dirlo a nessuno, neanche sotto tortura. Si scopre tutto {giorno}.",
     "next": "Vedi le sue preferenze"
   },
   "home": {
     "title": "Adesso *lo sai.*",
-    "text": "Ma solo tu: *acqua in bocca* fino al 25.",
+    "text": "Ma solo tu: *acqua in bocca* fino a {giorno}.",
     "reveal_hidden": "Tocca per vedere",
     "hide": "Nascondi",
     "their_hints": "Cosa piace a {nome}",
@@ -74,7 +75,6 @@
     "avoid": "Meglio evitare:",
     "budget": "Budget massimo",
     "dress": "Come ci vestiamo",
-    "dress_value": "Pigiama o maglione brutto",
     "when": "Quando si apre",
     "mission": "A che punto sei?",
     "bought": "Regalo comprato",
@@ -83,7 +83,7 @@
     "mine_title": "Cosa hai chiesto tu",
     "edit": "Modifica",
     "over_title": "Buon *Natale!*",
-    "over_text": "Incredibile, ce l’abbiamo fatta. All’anno prossimo, possibilmente con un altro pigiama."
+    "over_text": "Incredibile, ce l’abbiamo fatta. All’anno prossimo!"
   },
   "password": {
     "nudge_title": "Solo tua",
@@ -103,7 +103,7 @@
   },
   "wa": {
     "person": "🎅 Ciao {nome}! Quest’anno il Secret Santa si fa davvero.\nEntra qui: {link}\nNome: {nome}\nPassword: {password}\nLascia qualche idea regalo, poi scopri a chi devi farlo tu. Massimo {budget} €. E acqua in bocca!",
-    "group_rules": "🎄 Secret Santa, le regole:\n🎁 Un regalo a una sola persona, massimo {budget} €\n🤫 Non dite a nessuno chi vi è capitato: il bello è scoprire chi ve l’ha fatto\n🌅 Si apre {scambio}\n🧦 Esclusivamente in pigiama o con un maglione di Natale brutto\nNome e password vi arrivano in privato. Si entra da qui: {link}",
+    "group_rules": "🎄 Secret Santa, le regole:\n🎁 Un regalo a una sola persona, massimo {budget} €\n🤫 Non dite a nessuno chi vi è capitato: il bello è scoprire chi ve l’ha fatto\n🌅 Si apre {scambio}\n🧦 Esclusivamente {abbigliamento}\nNome e password vi arrivano in privato. Si entra da qui: {link}",
     "group_draw": "🎁 Estrazione fatta! Entrate e scoprite a chi fate il regalo. Acqua in bocca! {link}"
   }
 }

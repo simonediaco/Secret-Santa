@@ -1,7 +1,7 @@
 'use strict';
 
 const { page, badge } = require('./layout');
-const { t, esc, rich, plain } = require('../lib/content');
+const { t, esc, rich, plain, applies } = require('../lib/content');
 const { when, hintsText } = require('../lib/santa');
 const { PW_MIN } = require('../lib/auth');
 
@@ -26,8 +26,8 @@ function countdown(isoDate, label) {
   </section>`;
 }
 
-const hero = (title, sub = '') => `<header class="hero">
-    ${badge('hero__badge')}
+const hero = (c, title, sub = '') => `<header class="hero">
+    ${badge(c.vars, 'hero__badge')}
     <h1 class="title js-split">${title}</h1>
     ${sub ? `<p class="hero__sub">${sub}</p>` : ''}
   </header>`;
@@ -35,7 +35,7 @@ const heroCompact = (title, sub) => `<header class="hero hero--compact"><h1 clas
 
 const rulesCard = (c) => `<section class="card">
     <h2 class="card__title">${esc(t('rules.title'))}</h2>
-    <ol class="rules">${t('rules.items').map(([h, p], i) => `<li><b class="rule__n">${i + 1}</b><div><h3>${rich(h, c.vars)}</h3><p>${rich(p, c.vars)}</p></div></li>`).join('')}</ol>
+    <ol class="rules">${t('rules.items').filter(([, p]) => applies(p, c.vars)).map(([h, p], i) => `<li><b class="rule__n">${i + 1}</b><div><h3>${rich(h, c.vars)}</h3><p>${rich(p, c.vars)}</p></div></li>`).join('')}</ol>
   </section>`;
 
 const pwField = (label, autocomplete, err = '') => `<label class="field${err ? ' has-err' : ''}"><span>${esc(label)}</span>
@@ -74,9 +74,10 @@ const mineCard = (c) => `<section class="card">
 function landingPage(c) {
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     bodyClass: 'is-public',
-    body: `${hero(rich(t('landing.title'), c.vars), rich(t('landing.text'), c.vars))}
-    ${globe({ names: c.names, mode: 'home' })}
+    body: `${hero(c, rich(t('landing.title'), c.vars), rich(t('landing.text'), c.vars))}
+    ${globe({ names: c.names, plaque: c.plaque, mode: 'home' })}
     <div class="actions"><a class="btn btn--primary btn--xl" href="/accedi">${esc(t('landing.login'))}</a></div>
     ${rulesCard(c)}`,
   });
@@ -85,6 +86,7 @@ function landingPage(c) {
 function loginPage(c, { name = '', error = '' } = {}) {
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     title: 'Entra · Secret Santa',
     body: `${heroCompact(rich(t('login.title'), c.vars), rich(t('login.text'), c.vars))}
     ${error ? `<p class="flash flash--err" role="alert">${rich(error, c.vars)}</p>` : ''}
@@ -101,6 +103,7 @@ function loginPage(c, { name = '', error = '' } = {}) {
 function passwordPage(c, { error = '' } = {}) {
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     title: 'Nuova password · Secret Santa',
     body: `${heroCompact(rich(t('password.title'), c.vars), rich(t('password.text'), c.vars))}
     ${form(c, '/password', `<input type="hidden" name="nome" autocomplete="username" value="${esc(c.m.name)}">
@@ -115,6 +118,7 @@ function hintsPage(c, { hints, error = '' }) {
   const cats = c.categories.map((cat) => `<label class="tag"><input type="checkbox" name="interessi" value="${esc(cat)}" ${h.interessi.includes(cat) ? 'checked' : ''}><span>${esc(cat)}</span></label>`).join('');
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     title: 'Le tue preferenze · Secret Santa',
     body: `${heroCompact(rich(t('hints.title'), c.vars), rich(t('hints.text'), c.vars))}
     ${error ? `<p class="flash flash--err" role="alert">${esc(error)}</p>` : ''}
@@ -134,9 +138,10 @@ function hintsPage(c, { hints, error = '' }) {
 function waitPage(c) {
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     bodyClass: 'is-waiting',
-    body: `${hero(rich(t('wait.title'), c.vars), rich(t(c.m.is_admin ? 'wait.text_admin' : 'wait.text'), c.vars))}
-    ${globe({ names: c.names, me: c.m.name, mode: 'sealed' })}
+    body: `${hero(c, rich(t('wait.title'), c.vars), rich(t(c.m.is_admin ? 'wait.text_admin' : 'wait.text'), c.vars))}
+    ${globe({ names: c.names, plaque: c.plaque, me: c.m.name, mode: 'sealed' })}
     ${c.m.is_admin ? `<div class="actions"><a class="btn btn--primary btn--xl" href="/admin">${esc(t('wait.admin_cta'))}</a></div>` : ''}
     ${passwordNudge(c)}
     ${rulesCard(c)}
@@ -148,12 +153,13 @@ function waitPage(c) {
 function revealPage(c, { recipient }) {
   return page({
     importmap: c.importmap,
+    vars: c.vars,
     bodyClass: 'is-reveal',
     body: `<header class="hero hero--compact reveal__head" data-reveal-intro>
       <h1 class="title js-split">${rich(t('reveal.title'), c.vars)}</h1>
       <p class="hero__sub">${rich(t('reveal.text'), c.vars)}</p>
     </header>
-    ${globe({ names: c.names, mode: 'reveal', target: recipient.name }, 'globe--big')}
+    ${globe({ names: c.names, plaque: c.plaque, mode: 'reveal', target: recipient.name }, 'globe--big')}
     <div class="reveal__result" data-reveal-result hidden>
       <p class="label">${esc(t('reveal.result'))}</p>
       <p class="reveal__name">${esc(recipient.name)}</p>
@@ -170,7 +176,8 @@ function giftPage(c, { recipient, hints }) {
   const { name } = recipient;
   return page({
     importmap: c.importmap,
-    body: `${hero(rich(t('home.title'), c.vars), rich(t('home.text'), c.vars))}
+    vars: c.vars,
+    body: `${hero(c, rich(t('home.title'), c.vars), rich(t('home.text'), c.vars))}
     <section class="card card--gift">
       <div class="secret" data-secret>
         <p class="label">${esc(t('reveal.result'))}</p>
@@ -186,8 +193,8 @@ function giftPage(c, { recipient, hints }) {
     <section class="card">
       <dl class="facts facts--grid">
         <div><dt>${esc(t('home.budget'))}</dt><dd class="big">${c.ed.budget_max} €</dd></div>
-        <div><dt>${esc(t('home.dress'))}</dt><dd>${esc(t('home.dress_value'))}</dd></div>
-        <div class="span2"><dt>${esc(t('home.when'))}</dt><dd>${esc(when(c.ed.exchange_at))}</dd></div>
+        <div><dt>${esc(t('home.when'))}</dt><dd>${esc(when(c.ed.exchange_at))}</dd></div>
+        ${c.vars.abbigliamento ? `<div class="span2"><dt>${esc(t('home.dress'))}</dt><dd>${rich(c.vars.abbigliamento)}</dd></div>` : ''}
       </dl>
     </section>
     <section class="card">
@@ -208,8 +215,9 @@ function giftPage(c, { recipient, hints }) {
 function overPage(c) {
   return page({
     importmap: c.importmap,
-    body: `${hero(rich(t('home.over_title'), c.vars), rich(t('home.over_text'), c.vars))}
-    ${globe({ names: c.names, me: c.m.name, mode: 'home' })}
+    vars: c.vars,
+    body: `${hero(c, rich(t('home.over_title'), c.vars), rich(t('home.over_text'), c.vars))}
+    ${globe({ names: c.names, plaque: c.plaque, me: c.m.name, mode: 'home' })}
     ${accountBar(c)}`,
   });
 }
@@ -217,7 +225,8 @@ function overPage(c) {
 function messagePage(c, title, text) {
   return page({
     importmap: c.importmap,
-    body: `${hero(rich(title), rich(text))}<div class="actions"><a class="btn btn--ghost" href="/">Torna indietro</a></div>`,
+    vars: c.vars,
+    body: `${hero(c, rich(title), rich(text))}<div class="actions"><a class="btn btn--ghost" href="/">Torna indietro</a></div>`,
   });
 }
 

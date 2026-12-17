@@ -1,7 +1,7 @@
 'use strict';
 
 const { page } = require('./layout');
-const { esc, plain, t } = require('../lib/content');
+const { esc, plain, t, applies } = require('../lib/content');
 const { when, hintsText } = require('../lib/santa');
 const { form } = require('./pages');
 
@@ -55,6 +55,7 @@ function memberRow(c, { member: m, part: p }) {
     <div class="fam__actions">
       ${invite ? `<a class="btn btn--small btn--wa" href="${esc(wa(invite))}" target="_blank" rel="noopener">Manda nome e password</a>` : ''}
       ${form(c, `/admin/password/${m.id}`, `<button class="btn btn--small btn--ghost" type="submit" data-confirm="Creare una password nuova per ${esc(m.name)}? Quella attuale smette di funzionare.">Nuova password</button>`)}
+      ${c.ed.drawn_at || m.is_admin ? '' : form(c, `/admin/persone/togli/${m.id}`, `<button class="btn btn--link btn--small" type="submit" data-confirm="Togliere ${esc(m.name)}? Si cancellano anche le sue preferenze e la sua coppia.">Togli</button>`)}
     </div>
   </li>`;
 }
@@ -87,7 +88,7 @@ function couplesCard(c) {
 
 function messagesCard(c) {
   const msgs = [['Le regole (prima dell’estrazione)', 'wa.group_rules'], ['Estrazione fatta', 'wa.group_draw']].map(([title, key]) => {
-    const text = plain(t(key), c.vars);
+    const text = plain(t(key).split('\n').filter((l) => applies(l, c.vars)).join('\n'), c.vars);
     return `<div class="msg"><h3>${esc(title)}</h3><textarea readonly rows="5" aria-label="${esc(title)}">${esc(text)}</textarea>
       <div class="msg__actions"><a class="btn btn--small btn--wa" href="${esc(wa(text))}" target="_blank" rel="noopener">Manda su WhatsApp</a>
       <button class="btn btn--small btn--ghost" type="button" data-copy="${esc(text)}">Copia</button></div></div>`;
@@ -108,6 +109,8 @@ const EVENT = {
   estrazione_annullata: () => 'Estrazione annullata',
   estrazione_vista: (d) => `Ha scoperto a chi fa il regalo: ${d.nome}`,
   regalo: (d) => `Regalo di ${d.nome}: ${d.comprato ? 'comprato ✓' : 'da comprare'}, ${d.impacchettato ? 'impacchettato ✓' : 'da impacchettare'}`,
+  persona_aggiunta: (d) => `Persona aggiunta: ${d.nome}`,
+  persona_tolta: (d) => `Persona tolta: ${d.nome}`,
   coppia_aggiunta: (d) => `Coppia aggiunta: ${d.coppia.join(' ✕ ')}`,
   coppia_tolta: (d) => `Coppia tolta: ${d.coppia.join(' ✕ ')}`,
 };
@@ -128,6 +131,7 @@ function adminPage(c) {
   return page({
     title: 'Pannello organizzatore',
     importmap: c.importmap,
+    vars: c.vars,
     bodyClass: 'is-admin',
     body: `<header class="hero hero--compact"><p class="eyebrow">Pannello organizzatore</p><h1 class="title">Ciao <em>${esc(c.m.name)}</em></h1></header>
     ${c.error ? `<p class="flash flash--err" role="alert">${esc(c.error)}</p>` : c.message ? `<p class="flash" role="status">${esc(c.message)}</p>` : ''}
@@ -136,6 +140,7 @@ function adminPage(c) {
       <h2 class="card__title">Le persone</h2>
       <p class="muted">La password si legge finché è quella creata dal sito. Quando una persona ne sceglie una sua non si legge più: se la dimentica, gliene crei una nuova.</p>
       <ul class="fams">${c.stats.rows.map((r) => memberRow(c, r)).join('')}</ul>
+      ${c.ed.drawn_at ? '<p class="muted">Per aggiungere o togliere persone, prima annulla l’estrazione.</p>' : form(c, '/admin/persone', '<label class="field"><span>Aggiungi una persona</span><input name="nome" maxlength="24" required autocomplete="off" autocapitalize="words" placeholder="Nome"></label><button class="btn btn--small btn--ghost" type="submit">Aggiungi</button>', 'add')}
     </section>
     ${couplesCard(c)}
     ${messagesCard(c)}

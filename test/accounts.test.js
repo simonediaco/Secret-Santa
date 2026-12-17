@@ -8,9 +8,15 @@ const crypto = require('node:crypto');
 const { service, hintsOk, phase } = require('../lib/santa');
 const auth = require('../lib/auth');
 const dbm = require('../lib/db');
-const group = require('../data/gruppo.json');
+const { parseGroup, INTERESTS } = require('../lib/group');
+const example = require('../gruppi/esempio.json');
 
-const COUPLES = group.coppie.map((c) => [...c].sort().join('+'));
+const RAW = {
+  nome: 'Amici', scambio: '2099-12-25 10:00', budget_massimo: 15, admin: 'anna',
+  persone: ['Anna', 'Bruno', ' Carla  B. ', 'Dario', 'Élise', 'Mike'], coppie: [['Anna', 'bruno'], ['Dario', 'Mike']],
+};
+const group = parseGroup(RAW);
+const COUPLES = group.couples.map((c) => [...c].sort().join('+'));
 
 test('passwords: hash, check, unknown name, generated ones', async () => {
   const h = await auth.hashPassword('torrone482');
@@ -36,6 +42,25 @@ test('phase: waiting → drawn → over twelve hours after the exchange', () => 
   assert.equal(phase(ed, new Date('2026-12-25T21:00:00Z')), 'concluso');
 });
 
+test('group file: the example works, names are tidied, every mistake is explained', () => {
+  assert.equal(parseGroup(example).admin, 'Anna');
+  assert.deepEqual(group.people[2], 'Carla B.');
+  assert.equal(group.admin, 'Anna');
+  assert.deepEqual(group.couples[0], ['Anna', 'Bruno']);
+  assert.deepEqual(group.settings, { nome: 'Amici', abbigliamento: '', interessi: INTERESTS });
+  const fails = (change, msg) => assert.throws(() => parseGroup({ ...RAW, ...change }), msg);
+  fails({ nome: '' }, /"nome"/);
+  for (const scambio of ['25/12/2099', '2099-02-30 10:00', '2099-12-25', undefined]) fails({ scambio }, /"scambio"/);
+  fails({ budget_massimo: '20' }, /"budget_massimo"/);
+  fails({ persone: ['Anna', 'Bruno'], coppie: [] }, /almeno 3/);
+  fails({ persone: ['Anna', 'ANNA', 'Bruno'], coppie: [] }, /doppi/);
+  fails({ persone: ['Anna', '<b>', 'Bruno'], coppie: [] }, /non valido/);
+  fails({ admin: 'Zoe' }, /"admin"/);
+  fails({ coppie: [['Anna', 'Zoe']] }, /"coppie"/);
+  fails({ coppie: [['Anna']] }, /"coppie"/);
+  fails({ persone: ['Anna', 'Bruno', 'Carla'], coppie: [['Anna', 'Bruno']] }, /impossibile/);
+});
+
 const URL_ = process.env.DATABASE_URL;
 const schema = `test_${crypto.randomBytes(4).toString('hex')}`;
 let admin;   // pool used to create/drop the schemas
@@ -47,7 +72,7 @@ async function fresh() {
   const pool = dbm.createPool(URL_, { options: `-c search_path=${name}`, max: 4 });
   pools.push([pool, name]);
   await dbm.migrate(pool);
-  await dbm.seed(pool, group);
+  await dbm.seed(pool, () => group);
   const santa = service(pool);
   return { pool, santa, simo: await santa.byName(group.admin) };
 }
@@ -62,25 +87,25 @@ test('database', { skip: !URL_ && 'DATABASE_URL non impostato' }, async (t) => {
   await t.test('first start: people, one admin, couples; a second start changes nothing', async () => {
     const { pool, santa } = await fresh();
     const before = await santa.members();
-    assert.deepEqual(before.map((m) => m.name), group.persone);
+    assert.deepEqual(before.map((m) => m.name), group.people);
     assert.deepEqual(before.filter((m) => m.is_admin).map((m) => m.name), [group.admin]);
     const names = new Map(before.map((m) => [m.id, m.name]));
     const couples = (await santa.exclusions(await santa.edition())).map((c) => c.map((id) => names.get(id)).sort().join('+'));
     assert.deepEqual(couples.sort(), [...COUPLES].sort());
     assert.deepEqual(await dbm.migrate(pool), []);
-    assert.equal(await dbm.seed(pool, group), false);
+    assert.equal(await dbm.seed(pool, () => group), false);
     assert.deepEqual(await santa.members(), before);
   });
 
   await t.test('generated password works and is readable; a personal one is not', async () => {
     const { santa, simo } = await fresh();
-    const fabi = await santa.byName('FABI');
-    assert.equal(await auth.checkPassword(fabi.initial_password, fabi.password_hash), true);
+    const other = await santa.byName('BRUNO');
+    assert.equal(await auth.checkPassword(other.initial_password, other.password_hash), true);
 
-    const own = await santa.changePassword(fabi, await auth.hashPassword('solo mia'));
+    const own = await santa.changePassword(other, await auth.hashPassword('solo mia'));
     assert.equal(own.initial_password, null);
-    assert.notEqual(own.session_version, fabi.session_version, 'other sessions are closed');
-    assert.equal(await auth.checkPassword(fabi.initial_password, own.password_hash), false);
+    assert.notEqual(own.session_version, other.session_version, 'other sessions are closed');
+    assert.equal(await auth.checkPassword(other.initial_password, own.password_hash), false);
 
     const reset = await santa.resetPassword(own, 'renna123', await auth.hashPassword('renna123'), simo.id);
     assert.equal(reset.initial_password, 'renna123');
@@ -94,7 +119,7 @@ test('database', { skip: !URL_ && 'DATABASE_URL non impostato' }, async (t) => {
     for (let i = 0; i < 60; i++) {
       assert.equal((await santa.runDraw(simo.id)).ok, true);
       const pairs = new Map((await santa.assignments(await santa.edition())).map((a) => [a.giver_id, a.recipient_id]));
-      assert.equal(new Set(pairs.values()).size, group.persone.length);
+      assert.equal(new Set(pairs.values()).size, group.people.length);
       for (const [g, r] of pairs) {
         assert.notEqual(g, r);
         assert.ok(!COUPLES.includes([names.get(g), names.get(r)].sort().join('+')), 'a couple was drawn');
@@ -110,7 +135,7 @@ test('database', { skip: !URL_ && 'DATABASE_URL non impostato' }, async (t) => {
     assert.equal(results.filter((r) => r.ok && !r.already).length, 1);
     const draws = (await santa.activity(20)).filter((e) => e.type === 'estrazione');
     assert.equal(draws.length, 1);
-    assert.deepEqual(draws[0].data, { partecipanti: group.persone.length });
+    assert.deepEqual(draws[0].data, { partecipanti: group.people.length });
     // the database itself refuses a self-assignment
     await assert.rejects(pool.query('UPDATE assignments SET recipient_id = giver_id WHERE giver_id = $1', [simo.id]), { code: '23514' });
   });
@@ -134,12 +159,47 @@ test('database', { skip: !URL_ && 'DATABASE_URL non impostato' }, async (t) => {
     assert.equal((await santa.member(simo.id)).initial_password, simo.initial_password);
   });
 
+  await t.test('date in Italian time, a past one is refused', async () => {
+    const { santa } = await fresh();
+    const ed = await santa.edition();
+    assert.equal(ed.exchange_at, '2099-12-25T09:00:00.000Z');
+    assert.equal(ed.budget_max, 15);
+    const { pool } = await fresh();
+    await pool.query('DELETE FROM editions');
+    await pool.query('DELETE FROM members');
+    await assert.rejects(dbm.seed(pool, () => ({ ...group, exchange: '2020-12-25 10:00' })), /già passato/);
+    assert.equal((await pool.query('SELECT 1 FROM members')).rowCount, 0, 'nothing half-created');
+  });
+
+  await t.test('people: added and removed only before the draw', async () => {
+    const { santa, simo } = await fresh();
+    const add = (name) => santa.addMember(name, 'renna123', 'x', simo.id);
+    assert.equal((await add('  Zoe ')).ok, true);
+    assert.equal((await add('zoe')).ok, false, 'same name');
+    assert.equal((await add('<b>')).ok, false);
+    assert.equal((await add(undefined)).ok, false);
+    const zoe = await santa.byName('Zoe');
+    assert.equal(zoe.is_admin, false);
+    assert.equal(zoe.initial_password, 'renna123');
+    assert.ok(await santa.participation(await santa.edition(), zoe.id));
+
+    const bruno = await santa.byName('Bruno');
+    assert.equal((await santa.removeMember(simo.id, simo.id)).ok, false, 'the admin stays');
+    assert.equal((await santa.removeMember(bruno.id, simo.id)).ok, true);
+    assert.equal((await santa.exclusions(await santa.edition())).length, COUPLES.length - 1, 'the couple goes too');
+
+    assert.equal((await santa.runDraw(simo.id)).count, group.people.length);
+    assert.equal((await add('Tardi')).ok, false);
+    assert.equal((await santa.removeMember(zoe.id, simo.id)).ok, false);
+    assert.equal((await santa.members()).length, group.people.length);
+  });
+
   await t.test('couples change only before the draw', async () => {
     const { santa, simo } = await fresh();
-    const fabi = await santa.byName('Fabi');
+    const other = await santa.byName('Dario');
     assert.equal((await santa.setExclusion(simo.id, simo.id, true, simo.id)).ok, false);
-    assert.equal((await santa.setExclusion(simo.id, fabi.id, true, simo.id)).ok, true);
+    assert.equal((await santa.setExclusion(simo.id, other.id, true, simo.id)).ok, true);
     assert.equal((await santa.runDraw(simo.id)).ok, true);
-    assert.equal((await santa.setExclusion(simo.id, fabi.id, false, simo.id)).ok, false);
+    assert.equal((await santa.setExclusion(simo.id, other.id, false, simo.id)).ok, false);
   });
 });
