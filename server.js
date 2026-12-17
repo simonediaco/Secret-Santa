@@ -79,14 +79,14 @@ app.use(async (req, res, next) => { req.ed = await santa.edition(); next(); });
 async function ctx(req) {
   const { ed, member: m } = req;
   const [members, part] = await Promise.all([santa.members(), m && santa.participation(ed, m.id)]);
-  const { nome, abbigliamento, interessi } = settingsOf(ed);
+  const { nome, targa, abbigliamento, interessi } = settingsOf(ed);
   return {
     m,
     ed,
     part,
     phase: phase(ed),
     names: members.map((x) => x.name),
-    plaque: `${nome || 'Secret Santa'} ✦ ${ed.year}`.toUpperCase(),
+    plaque: (targa || `${nome || 'Secret Santa'} ✦ ${ed.year}`).toUpperCase(),
     categories: interessi,
     csrf: req.res.locals.csrf,
     importmap: IMPORTMAP,

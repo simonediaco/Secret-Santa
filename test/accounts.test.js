@@ -47,9 +47,10 @@ test('group file: the example works, names are tidied, every mistake is explaine
   assert.deepEqual(group.people[2], 'Carla B.');
   assert.equal(group.admin, 'Anna');
   assert.deepEqual(group.couples[0], ['Anna', 'Bruno']);
-  assert.deepEqual(group.settings, { nome: 'Amici', abbigliamento: '', interessi: INTERESTS });
+  assert.deepEqual(group.settings, { nome: 'Amici', targa: '', abbigliamento: '', interessi: INTERESTS });
   const fails = (change, msg) => assert.throws(() => parseGroup({ ...RAW, ...change }), msg);
   fails({ nome: '' }, /"nome"/);
+  fails({ targa: 'x'.repeat(31) }, /"targa"/);
   for (const scambio of ['25/12/2099', '2099-02-30 10:00', '2099-12-25', undefined]) fails({ scambio }, /"scambio"/);
   fails({ budget_massimo: '20' }, /"budget_massimo"/);
   fails({ persone: ['Anna', 'Bruno'], coppie: [] }, /almeno 3/);

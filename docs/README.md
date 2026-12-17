@@ -18,7 +18,8 @@ Si parte da `gruppi/esempio.json`. I file veri (`gruppi/famiglia.json`, `gruppi/
 
 | Campo | Cosa contiene |
 |---|---|
-| `nome` | Nome del gruppo, scritto sulla targa (2–20 caratteri) |
+| `nome` | Nome del gruppo, nel titolo e in fondo alle pagine (2–20 caratteri) |
+| `targa` | Facoltativo. La scritta sulla base della palla di neve, fino a 30 caratteri. Se manca: nome e anno, «FAMIGLIA ✦ 2026» |
 | `scambio` | Data e ora italiane in cui si aprono i regali: `"2026-12-25 10:00"` |
 | `budget_massimo` | Euro, numero intero |
 | `abbigliamento` | Facoltativo. Completa «Si entra esclusivamente…»; `*così*` per il corsivo. Se manca, la regola sparisce |
@@ -30,7 +31,7 @@ Si parte da `gruppi/esempio.json`. I file veri (`gruppi/famiglia.json`, `gruppi/
 Il file si legge **solo al primo avvio**, con il database vuoto. Se c'è un errore il sito non parte e il log dice cosa correggere. Dopo:
 
 - persone e coppie si cambiano da `/admin`, fino all'estrazione;
-- nome, data, budget, abbigliamento e interessi si cambiano solo ripartendo da zero: si corregge il file, poi `docker compose down -v` (**cancella tutti i dati e le password**) e di nuovo `up`.
+- nome, targa, data, budget, abbigliamento e interessi si cambiano solo ripartendo da zero: si corregge il file, poi `docker compose down -v` (**cancella tutti i dati e le password**) e di nuovo `up`.
 
 ## Avvio con Docker Compose
 
