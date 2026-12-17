@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "fields": {
+    "viso.forma": { "label": "Forma del viso", "values": ["ovale", "tondo", "squadrato", "allungato", "cuore"] },
+    "viso.guance": { "label": "Guance", "values": ["normali", "piene"] },
+    "viso.carnagione": { "label": "Carnagione", "values": [1, 2, 3, 4, 5, 6, 7, 8] },
+    "occhi.forma": { "label": "Occhi", "values": ["tondi", "mandorla", "piccoli", "sorridenti"] },
+    "occhi.colore": { "label": "Colore occhi", "values": ["marrone", "nocciola", "verde", "azzurro", "grigio", "nero"] },
+    "occhi.ciglia": { "label": "Ciglia marcate", "values": [false, true] },
+    "sopracciglia.tipo": { "label": "Sopracciglia", "values": ["sottili", "medie", "folte", "arcuate"] },
+    "sopracciglia.colore": { "label": "Colore sopracciglia", "ref": "colori_capelli" },
+    "naso": { "label": "Naso", "values": ["piccolo", "medio", "pronunciato"] },
+    "bocca": { "label": "Bocca", "values": ["sorriso", "sorriso_aperto", "neutra"] },
+    "capelli.stile": { "label": "Capelli", "values": ["calvo", "stempiato", "rasati", "corti_lisci", "corti_ricci", "ciuffo", "medi", "caschetto", "lunghi_lisci", "lunghi_mossi", "raccolti", "coda"] },
+    "capelli.colore": { "label": "Colore capelli", "ref": "colori_capelli" },
+    "capelli.grigio": { "label": "Capelli bianchi", "values": [0, 0.15, 0.3, 0.5, 0.7, 0.85, 1] },
+    "barba.tipo": { "label": "Barba", "values": ["nessuna", "baffi", "pizzetto", "corta", "folta"] },
+    "barba.colore": { "label": "Colore barba", "ref": "colori_capelli" },
+    "barba.grigio": { "label": "Barba bianca", "values": [0, 0.15, 0.3, 0.5, 0.7, 0.85, 1] },
+    "occhiali.tipo": { "label": "Occhiali", "values": ["nessuno", "tondi", "rettangolari", "grandi", "mezzaluna", "da_sole_in_testa"] },
+    "occhiali.colore": { "label": "Montatura", "ref": "colori_montatura" },
+    "corpo.corporatura": { "label": "Corporatura", "values": ["esile", "media", "robusta"] },
+    "corpo.altezza": { "label": "Altezza", "values": ["bassa", "media", "alta"] },
+    "abito.tipo": { "label": "Look del 25 mattina", "values": ["pigiama", "maglione_buffo"] },
+    "abito.colore": { "label": "Colore principale", "ref": "colori_abiti" },
+    "abito.secondario": { "label": "Colore secondario", "ref": "colori_abiti" },
+    "abito.fantasia": { "label": "Fantasia", "values": ["tinta_unita", "righe", "quadri", "pois", "fiocchi", "renne", "alberi", "rombi"] },
+    "accessorio": { "label": "Accessorio", "values": ["nessuno", "cerchietto_renna", "berretto", "sciarpa", "tazza", "libro", "collana"] },
+    "animazione": { "label": "Carattere", "values": ["calmo", "saltellante", "braccia_conserte", "saluta", "ride", "balla"] }
+  },
+  "colori_capelli": {
+    "nero": "#29211d", "castano_scuro": "#3b2a20", "castano": "#5c3d27", "castano_chiaro": "#8a6142",
+    "biondo_scuro": "#b08a55", "biondo": "#dcbc7c", "rosso": "#a8492a", "ramato": "#a9522b",
+    "grigio": "#a7a39d", "bianco": "#ecebe6"
+  },
+  "colori_montatura": {
+    "nero": "#1e1c1c", "tartaruga": "#6b3f22", "oro": "#c9a04a", "argento": "#b9bcc2", "rosso": "#b3202a", "blu": "#2d4f8f"
+  },
+  "colori_abiti": {
+    "rosso_natale": "#b3202a", "verde_bosco": "#1f5a3c", "blu_notte": "#1d2f57", "crema": "#efe4cf",
+    "bianco": "#f5f2ea", "grigio_melange": "#9b9a97", "senape": "#d19a2a", "bordeaux": "#6e1a2b",
+    "azzurro": "#7fb3d9", "rosa": "#e79bb0", "marrone": "#6b4a33", "nero": "#262322"
+  },
+  "carnagioni": ["#f9dfcc", "#f3cfb3", "#e9bb97", "#dba57d", "#c88c63", "#a9704b", "#8a5636", "#5e3a24"],
+  "colori_occhi": {
+    "marrone": "#5a3a22", "nocciola": "#8a6a3a", "verde": "#5f8a4a", "azzurro": "#5f95c8", "grigio": "#7d8a94", "nero": "#2a1d16"
+  }
+}

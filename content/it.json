@@ -1,0 +1,109 @@
+{
+  "_nota": "Tutti i testi visibili ai partecipanti. *asterischi* = corsivo d’accento. Segnaposto: {nome} {admin} {budget} {scambio} {link} {password}",
+  "meta": {
+    "title": "Secret Santa di famiglia · Natale 2026",
+    "description": "Un regalo, una persona, massimo 20 €. Il 25 mattina in pigiama o maglione brutto. Quest’anno si fa davvero."
+  },
+  "marquee": [
+    "Un regalo. Una persona.",
+    "Massimo 20 euro",
+    "Acqua in bocca",
+    "25 dicembre · Di mattina",
+    "Vietato vestirsi bene",
+    "Non si accettano ricorsi"
+  ],
+  "badge": "Natale 2026 · Finalmente si fa ·",
+  "rules": {
+    "title": "Le regole. Poche, ma serie",
+    "items": [
+      ["Un regalo, una persona", "La sceglie il globo. Non si scambia e non si accettano ricorsi."],
+      ["Massimo {budget} €", "È un tetto, non un suggerimento. Vince l’idea, non lo scontrino."],
+      ["Acqua in bocca!", "Non dire a nessuno chi ti è capitato. *Il bello è scoprire chi ti ha fatto il regalo.*"],
+      ["Si apre il 25 mattina", "Tutti insieme, {scambio}. Non prima."],
+      ["Vietato vestirsi bene", "Si entra esclusivamente in pigiama o con un maglione di Natale. *Brutto.*"]
+    ]
+  },
+  "landing": {
+    "title": "Quest’anno il Secret Santa *si fa.*",
+    "text": "Entra, lascia qualche idea regalo e scopri a chi devi farlo tu.",
+    "login": "Entra nel globo"
+  },
+  "login": {
+    "title": "Chi *bussa?*",
+    "text": "Nome e password: te li ha mandati {admin} su WhatsApp.",
+    "name_label": "Il tuo nome",
+    "name_ph": "Es. Simo",
+    "pw_label": "Password",
+    "cta": "Entra",
+    "error": "Nome o password non tornano. Controlla e riprova.",
+    "too_many": "Troppi tentativi. Aspetta 15 minuti oppure scrivi a {admin}.",
+    "forgot": "Password dimenticata? Chiedi a {admin}: te ne fa una nuova."
+  },
+  "hints": {
+    "title": "Caro *Babbo* Natale…",
+    "text": "Prima di scoprire a chi fai il regalo, aiuta chi lo farà a te. Le tue idee le leggerà quella persona (e {admin}, che organizza).",
+    "rule": "Tocca almeno due cose che ti piacciono, oppure scrivi un’idea.",
+    "likes_label": "Mi farebbe piacere…",
+    "likes_ph": "Un giallo, una tisana, calzini caldi",
+    "avoid_label": "Preferirei evitare…",
+    "avoid_ph": "Il solito bagnoschiuma",
+    "save": "Salva e vai avanti",
+    "error": "Serve qualche indizio in più: tocca almeno due cose oppure scrivi un’idea."
+  },
+  "wait": {
+    "title": "Il globo è *sigillato.*",
+    "text": "Tu sei a posto, {nome}! Quando {admin} farà l’estrazione, il globo si aprirà qui da solo.",
+    "text_admin": "Tu sei a posto, {nome}! Quando ci siete tutti, il pulsante per l’estrazione è nel pannello.",
+    "admin_cta": "Vai al pannello"
+  },
+  "reveal": {
+    "title": "È giunta *l’ora.*",
+    "text": "Guarda che nessuno sbirci. Poi tieni premuto il globo, oppure usa il pulsante.",
+    "cta": "Scuoti il globo",
+    "result": "Il tuo regalo è per…",
+    "after": "Acqua in bocca! Non dirlo a nessuno, neanche sotto tortura. Si scopre tutto il 25 mattina.",
+    "next": "Vedi le sue preferenze"
+  },
+  "home": {
+    "title": "Il globo *ha parlato.*",
+    "text": "E tu invece no: *acqua in bocca* fino al 25.",
+    "reveal_hidden": "Tocca per vedere",
+    "hide": "Nascondi",
+    "their_hints": "Cosa piace a {nome}",
+    "no_hints": "{nome} non ha ancora scritto niente. Ripassa tra qualche giorno!",
+    "avoid": "Meglio evitare:",
+    "budget": "Budget massimo",
+    "dress": "Come ci vestiamo",
+    "dress_value": "Pigiama o maglione brutto",
+    "when": "Quando si apre",
+    "mission": "A che punto sei?",
+    "bought": "Regalo comprato",
+    "wrapped": "Regalo impacchettato",
+    "countdown": "Si scarta tra",
+    "mine_title": "Cosa hai chiesto tu",
+    "edit": "Modifica",
+    "over_title": "Buon *Natale!*",
+    "over_text": "Incredibile, ce l’abbiamo fatta. Alla prossima: stesso globo, possibilmente un altro pigiama."
+  },
+  "password": {
+    "nudge_title": "Solo tua",
+    "nudge": "Per ora la tua password la conosce anche {admin}. Cambiala e la saprai solo tu.",
+    "title": "Una *nuova* password",
+    "text": "Almeno 4 caratteri. Da adesso la conoscerai solo tu: nemmeno {admin} potrà leggerla.",
+    "label": "Nuova password",
+    "cta": "Salva la password",
+    "error": "Servono almeno 4 caratteri."
+  },
+  "account": {
+    "not_me": "Non sei {nome}?",
+    "logout": "Esci",
+    "change_pw": "Cambia password",
+    "show": "Mostra",
+    "hide": "Nascondi"
+  },
+  "wa": {
+    "person": "🎅 Ciao {nome}! Quest’anno il Secret Santa si fa davvero.\nEntra qui: {link}\nNome: {nome}\nPassword: {password}\nLascia qualche idea regalo, poi scopri a chi devi farlo tu. Massimo {budget} €. E acqua in bocca!",
+    "group_rules": "🎄 Secret Santa, le regole:\n🎁 Un regalo a una sola persona, massimo {budget} €\n🤫 Non dite a nessuno chi vi è capitato: il bello è scoprire chi ve l’ha fatto\n🌅 Si apre {scambio}\n🧦 Esclusivamente in pigiama o con un maglione di Natale brutto\nNome e password vi arrivano in privato. Si entra da qui: {link}",
+    "group_draw": "🔮 Il globo ha parlato! Entrate, scuotetelo e scoprite a chi fate il regalo. Acqua in bocca! {link}"
+  }
+}

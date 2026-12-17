@@ -1,0 +1,11 @@
+node_modules
+.env
+var
+*.db
+*.db-*
+.git
+docs
+test
+scripts/shot.mjs
+extra
+.DS_Store

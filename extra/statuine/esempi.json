@@ -1,0 +1,59 @@
+[
+  {
+    "id": "esempio-nonno",
+    "nome": "Il nonno",
+    "statuina": {
+      "viso": { "forma": "ovale", "guance": "normali", "carnagione": 2 },
+      "occhi": { "forma": "piccoli", "colore": "azzurro", "ciglia": false },
+      "sopracciglia": { "tipo": "folte", "colore": "bianco" },
+      "naso": "pronunciato",
+      "bocca": "sorriso",
+      "capelli": { "stile": "stempiato", "colore": "grigio", "grigio": 1 },
+      "barba": { "tipo": "baffi", "colore": "bianco", "grigio": 1 },
+      "occhiali": { "tipo": "mezzaluna", "colore": "oro" },
+      "corpo": { "corporatura": "robusta", "altezza": "media" },
+      "abito": { "tipo": "pigiama", "colore": "blu_notte", "secondario": "azzurro", "fantasia": "righe" },
+      "accessorio": "tazza",
+      "animazione": "calmo"
+    },
+    "tratto_distintivo": "baffoni bianchi e occhiali a mezzaluna sul naso"
+  },
+  {
+    "id": "esempio-zia",
+    "nome": "La zia",
+    "statuina": {
+      "viso": { "forma": "tondo", "guance": "piene", "carnagione": 3 },
+      "occhi": { "forma": "sorridenti", "colore": "nocciola", "ciglia": true },
+      "sopracciglia": { "tipo": "arcuate", "colore": "castano" },
+      "naso": "piccolo",
+      "bocca": "sorriso_aperto",
+      "capelli": { "stile": "caschetto", "colore": "ramato", "grigio": 0 },
+      "barba": { "tipo": "nessuna", "colore": "nero", "grigio": 0 },
+      "occhiali": { "tipo": "grandi", "colore": "rosso" },
+      "corpo": { "corporatura": "media", "altezza": "bassa" },
+      "abito": { "tipo": "maglione_buffo", "colore": "rosso_natale", "secondario": "crema", "fantasia": "renne" },
+      "accessorio": "collana",
+      "animazione": "saluta"
+    },
+    "tratto_distintivo": "caschetto ramato e occhiali rossi grandi"
+  },
+  {
+    "id": "esempio-cugino",
+    "nome": "Il cugino",
+    "statuina": {
+      "viso": { "forma": "squadrato", "guance": "normali", "carnagione": 4 },
+      "occhi": { "forma": "tondi", "colore": "marrone", "ciglia": false },
+      "sopracciglia": { "tipo": "folte", "colore": "nero" },
+      "naso": "medio",
+      "bocca": "sorriso",
+      "capelli": { "stile": "corti_ricci", "colore": "nero", "grigio": 0 },
+      "barba": { "tipo": "folta", "colore": "nero", "grigio": 0 },
+      "occhiali": { "tipo": "nessuno", "colore": "nero" },
+      "corpo": { "corporatura": "robusta", "altezza": "alta" },
+      "abito": { "tipo": "maglione_buffo", "colore": "verde_bosco", "secondario": "senape", "fantasia": "rombi" },
+      "accessorio": "cerchietto_renna",
+      "animazione": "saltellante"
+    },
+    "tratto_distintivo": "ricci neri, barba folta e cerchietto da renna"
+  }
+]
